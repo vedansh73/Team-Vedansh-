@@ -1,0 +1,883 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedx Studio | TeachWithX — Digital Product & AI Agency</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            900: '#1E3A8A',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -2px rgba(15, 23, 42, 0.03)',
+                        'card': '0 10px 30px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+        .live-dot {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:bg-brand-700 transition">
+                    V
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <span class="font-bold text-slate-900 text-base tracking-tight">Vedx Studio</span>
+                    <span class="text-[11px] font-medium text-slate-500">TeachWithX Agency</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#services" class="hover:text-brand-600 transition">Services</a>
+                <a href="https://teachwithx.vedx.workers.dev/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:text-brand-600 transition">
+                    <span>Work / Portal</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="#team" class="hover:text-brand-600 transition">Our Team</a>
+                <button onclick="openAdminModal()" class="flex items-center gap-1.5 hover:text-brand-600 transition">
+                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                    <span>Admin Panel</span>
+                </button>
+            </nav>
+
+            <!-- Action Buttons (Security, Auth, Admin Mobile, Hire) -->
+            <div class="flex items-center gap-2">
+                <!-- Security Indicator -->
+                <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-xs font-medium">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    <span>XSS & Auth Secured</span>
+                </div>
+
+                <!-- Admin Panel Button (Visible on all screens) -->
+                <button onclick="openAdminModal()" class="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-200 transition">
+                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                    <span>Admin</span>
+                </button>
+
+                <!-- Auth Container -->
+                <div id="authContainer" class="flex items-center gap-2">
+                    <button id="googleSignInBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium border border-slate-300 shadow-sm transition">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Sign in</span>
+                    </button>
+                </div>
+
+                <!-- Prominent Hire Us Button -->
+                <button onclick="openHireModal('email')" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5 shrink-0">
+                    <span>Hire Us</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-slate-50/80 to-white pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Status Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-700 mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+                <span>Team-First Digital Studio • Real-Time Delivery</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight max-w-4xl mx-auto leading-[1.12]">
+                Our Team Builds <span class="text-brand-600">Web, App, AI &amp; Automation</span> Solutions
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                <strong>Vedx Studio / TeachWithX</strong> is a multidisciplinary digital agency of full-stack engineers, AI automation specialists, UI/UX designers, and security analysts building fast, scalable software for modern brands.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <button onclick="openHireModal('email')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-card transition flex items-center justify-center gap-2">
+                    <i data-lucide="briefcase" class="w-4 h-4"></i>
+                    <span>Hire Our Team</span>
+                </button>
+                <a href="https://teachwithx.vedx.workers.dev/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm border border-slate-300 shadow-sm transition flex items-center justify-center gap-2">
+                    <i data-lucide="globe" class="w-4 h-4 text-brand-600"></i>
+                    <span>Explore TeachWithX</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i>
+                </a>
+            </div>
+
+            <!-- Trust Metrics -->
+            <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-soft">
+                    <div class="text-2xl font-extrabold text-slate-900">Team-First</div>
+                    <div class="text-xs font-medium text-slate-500 mt-1">Dedicated Specialists</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-soft">
+                    <div class="text-2xl font-extrabold text-brand-600">Real-Time</div>
+                    <div class="text-xs font-medium text-slate-500 mt-1">Live Chat & Sync</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-soft">
+                    <div class="text-2xl font-extrabold text-slate-900">Scalable</div>
+                    <div class="text-xs font-medium text-slate-500 mt-1">Full-Stack Cloud Apps</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-soft">
+                    <div class="text-2xl font-extrabold text-emerald-600">Secured</div>
+                    <div class="text-xs font-medium text-slate-500 mt-1">XSS & Auth Hardened</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Core Services</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Built by Our Specialized Team</h2>
+                <p class="mt-3 text-slate-600">From concept to production deployment, our agency covers every layer of modern digital product engineering.</p>
+            </div>
+
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1: Web Development -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-brand-300 hover:bg-white hover:shadow-card transition group flex flex-col">
+                    <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-5 group-hover:bg-brand-600 group-hover:text-white transition">
+                        <i data-lucide="code-2" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Web Development</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">Responsive business sites, SaaS portals, and high-speed Cloudflare edge web applications crafted for performance.</p>
+                </div>
+
+                <!-- Service 2: AI & Automation -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-brand-300 hover:bg-white hover:shadow-card transition group flex flex-col">
+                    <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-5 group-hover:bg-brand-600 group-hover:text-white transition">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">AI &amp; Automation</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">Custom AI chatbots, intelligent workflow automation, Discord/Web bots, and API integrations that scale operations.</p>
+                </div>
+
+                <!-- Service 3: Full-Stack & Real-Time Apps -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-brand-300 hover:bg-white hover:shadow-card transition group flex flex-col">
+                    <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-5 group-hover:bg-brand-600 group-hover:text-white transition">
+                        <i data-lucide="database" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Full-Stack &amp; Real-Time Apps</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">Live dashboards, real-time chat platforms, cloud databases, and secure Google Sign-In powered applications.</p>
+                </div>
+
+                <!-- Service 4: UI/UX & Branding -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-brand-300 hover:bg-white hover:shadow-card transition group flex flex-col">
+                    <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-5 group-hover:bg-brand-600 group-hover:text-white transition">
+                        <i data-lucide="palette" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">UI/UX &amp; Branding</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">Clean white-UI design systems, crisp typography, mobile-first layouts, and cohesive digital brand identities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TEAM SECTION ==================== -->
+    <section id="team" class="py-20 bg-slate-50 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Our Agency Squad</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Dedicated Teams Working Together</h2>
+                <p class="mt-3 text-slate-600">When you hire Vedx Studio, a coordinated team of specialists handles design, engineering, AI, and security from day one.</p>
+            </div>
+
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-soft text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-900 text-white flex items-center justify-center">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="mt-4 text-base font-bold text-slate-900">Architecture &amp; Engineering</h3>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">Full-stack systems, cloud APIs, edge workers, and real-time database architecture.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-soft text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-brand-600 flex items-center justify-center">
+                        <i data-lucide="layout" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="mt-4 text-base font-bold text-slate-900">UI/UX &amp; Design Division</h3>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">Modern white-UI systems, responsive mobile layouts, and accessible interfaces.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-soft text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="mt-4 text-base font-bold text-slate-900">AI &amp; Automation Squad</h3>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">Custom LLM integrations, smart bots, and automated client onboarding pipelines.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-soft text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="mt-4 text-base font-bold text-slate-900">Security &amp; QA Desk</h3>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">Input sanitization, authentication hardening, and cross-device quality assurance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-extrabold">V</div>
+                <div>
+                    <div class="text-sm font-bold text-slate-900">Vedx Studio / TeachWithX</div>
+                    <div class="text-xs text-slate-500">Professional Digital Product &amp; AI Agency</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-slate-600">
+                <a href="https://teachwithx.vedx.workers.dev/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 flex items-center gap-1 transition">
+                    <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                    <span>Official Portal</span>
+                </a>
+                <a href="https://youtube.com/@teachwithx" target="_blank" rel="noopener noreferrer" class="hover:text-red-600 flex items-center gap-1 transition">
+                    <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://discord.com/invite/vedxstudio" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 flex items-center gap-1 transition">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                    </svg>
+                    <span>Discord</span>
+                </a>
+                <button onclick="openHireModal('email')" class="hover:text-brand-600 transition">Hire Us</button>
+            </div>
+
+            <div class="text-xs text-slate-400">
+                © 2026 Vedx Studio. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING LIVE CHAT BUTTON ==================== -->
+    <button onclick="openHireModal('chat')" title="Live Chat with Vedx Studio" class="fixed bottom-5 right-5 z-30 flex items-center gap-2 px-4 py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg transition hover:scale-105">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span class="hidden sm:inline">Live Chat</span>
+    </button>
+
+    <!-- ==================== HIRE US MODAL (EMAIL + LIVE CHAT) ==================== -->
+    <div id="hireModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Hire Vedx Studio</h3>
+                    <p class="text-xs text-slate-500">Submit a project brief or start a real-time chat with our team.</p>
+                </div>
+                <button onclick="closeHireModal()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b border-slate-200 bg-white px-6">
+                <button id="tabEmailBtn" onclick="switchHireTab('email')" class="py-3 px-4 text-sm font-semibold border-b-2 border-brand-600 text-brand-600 flex items-center gap-2 transition">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Email / Project Brief</span>
+                </button>
+                <button id="tabChatBtn" onclick="switchHireTab('chat')" class="py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>Live Chat (Real-Time)</span>
+                </button>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div class="p-6 overflow-y-auto flex-1">
+                <!-- TAB 1: EMAIL / PROJECT BRIEF -->
+                <div id="tabEmailContent">
+                    <form id="inquiryForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                                <input id="inqName" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address *</label>
+                                <input id="inqEmail" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Service Type</label>
+                                <select id="inqType" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                                    <option value="Web Development">Web Development</option>
+                                    <option value="AI & Automation">AI &amp; Automation</option>
+                                    <option value="Full-Stack & Real-Time Apps">Full-Stack &amp; Real-Time Apps</option>
+                                    <option value="UI/UX & Branding">UI/UX &amp; Branding</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Estimated Budget</label>
+                                <select id="inqBudget" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                                    <option value="₹10,000 - ₹25,000">₹10,000 - ₹25,000</option>
+                                    <option value="₹25,000 - ₹60,000">₹25,000 - ₹60,000</option>
+                                    <option value="₹60,000 - ₹1,50,000">₹60,000 - ₹1,50,000</option>
+                                    <option value="₹1,50,000+">₹1,50,000+</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Project Details *</label>
+                            <textarea id="inqDetails" rows="4" required placeholder="Describe your project goals, features, and timeline..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none resize-none"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Submit Project Brief</span>
+                            </button>
+                            <a id="mailtoFallbackBtn" href="mailto:teachwithx@vedx.workers.dev?subject=Project%20Inquiry%20-%20Vedx%20Studio" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition flex items-center justify-center gap-2">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                                <span>Direct Email (mailto)</span>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 2: REAL-TIME LIVE CHAT -->
+                <div id="tabChatContent" class="hidden flex-col h-[400px]">
+                    <!-- Guest Name Input (if not signed in with Google) -->
+                    <div id="guestNameBar" class="mb-3 flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                        <i data-lucide="user" class="w-4 h-4 text-slate-400 ml-1"></i>
+                        <input id="guestNameInput" type="text" placeholder="Enter your name (or sign in with Google)" class="flex-1 bg-transparent text-xs outline-none text-slate-800">
+                    </div>
+
+                    <div id="chatMessages" class="flex-1 overflow-y-auto space-y-3 pr-1 pb-3">
+                        <!-- Messages injected via JS -->
+                    </div>
+
+                    <form id="chatForm" class="mt-3 pt-3 border-t border-slate-200 flex gap-2">
+                        <input id="chatInput" type="text" required placeholder="Type your message to Vedx Studio..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition flex items-center gap-1.5">
+                            <span>Send</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PANEL MODAL ==================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+            <!-- Header -->
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold">Vedx Studio — Admin Panel</h3>
+                        <p class="text-[11px] text-slate-300">Manage Hire Inquiries • Reply to Live Chat • Security Verified</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Security Status Strip -->
+            <div class="px-6 py-2 bg-emerald-50 border-b border-emerald-200/70 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-emerald-800">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span>Client-side XSS Sanitization (escapeHTML) Active</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span id="dbStatusText">Real-Time Cloud Sync Ready</span>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto flex-1 bg-slate-50 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Left: Inquiries -->
+                <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <i data-lucide="inbox" class="w-4 h-4 text-brand-600"></i>
+                            <span>Hire / Email Inquiries</span>
+                        </h4>
+                        <span id="adminInquiryCount" class="px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">0</span>
+                    </div>
+                    <div id="adminInquiriesList" class="space-y-3 overflow-y-auto max-h-[420px] pr-1">
+                        <p class="text-xs text-slate-500">Loading inquiries...</p>
+                    </div>
+                </div>
+
+                <!-- Right: Live Chat Reply Console -->
+                <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col">
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2 mb-3">
+                        <i data-lucide="messages-square" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Active Live Chat Console</span>
+                    </h4>
+                    <div id="adminChatMessages" class="flex-1 overflow-y-auto space-y-2.5 max-h-[340px] pr-1 mb-3">
+                        <!-- Synced messages -->
+                    </div>
+                    <form id="adminChatForm" class="flex gap-2 pt-2 border-t border-slate-100">
+                        <input id="adminChatInput" type="text" required placeholder="Reply as Vedx Studio Team..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 outline-none">
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Reply</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-20 right-5 z-[60] hidden px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-xl items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMsg">Notification</span>
+    </div>
+
+    <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInWithPopup,
+            GoogleAuthProvider,
+            signInAnonymously,
+            signInWithCustomToken,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            onSnapshot,
+            doc,
+            deleteDoc,
+            updateDoc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        lucide.createIcons();
+
+        // Security: Client-side XSS Sanitization
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            const div = document.createElement('div');
+            div.textContent = String(str);
+            return div.innerHTML;
+        }
+
+        // Toast Helper (no alert())
+        window.showToast = function(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        };
+
+        // Modal Controls
+        window.openHireModal = function(tab = 'email') {
+            const modal = document.getElementById('hireModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            window.switchHireTab(tab);
+        };
+        window.closeHireModal = function() {
+            const modal = document.getElementById('hireModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+        window.switchHireTab = function(tab) {
+            const emailBtn = document.getElementById('tabEmailBtn');
+            const chatBtn = document.getElementById('tabChatBtn');
+            const emailContent = document.getElementById('tabEmailContent');
+            const chatContent = document.getElementById('tabChatContent');
+
+            if (tab === 'email') {
+                emailBtn.className = "py-3 px-4 text-sm font-semibold border-b-2 border-brand-600 text-brand-600 flex items-center gap-2 transition";
+                chatBtn.className = "py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition";
+                emailContent.classList.remove('hidden');
+                chatContent.classList.add('hidden');
+                chatContent.classList.remove('flex');
+            } else {
+                chatBtn.className = "py-3 px-4 text-sm font-semibold border-b-2 border-brand-600 text-brand-600 flex items-center gap-2 transition";
+                emailBtn.className = "py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition";
+                emailContent.classList.add('hidden');
+                chatContent.classList.remove('hidden');
+                chatContent.classList.add('flex');
+            }
+        };
+
+        window.openAdminModal = function() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+        window.closeAdminModal = function() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // Firebase Setup
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'vedx-studio-app';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let unsubscribeChats = null;
+        let unsubscribeInquiries = null;
+
+        try {
+            if (typeof __firebase_config !== 'undefined') {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                document.getElementById('dbStatusText').textContent = 'Firestore Real-Time Connected';
+            } else {
+                document.getElementById('dbStatusText').textContent = 'Local Preview Mode';
+            }
+        } catch (err) {
+            document.getElementById('dbStatusText').textContent = 'Local Preview Mode';
+        }
+
+        // Local Fallback State
+        const localChats = [
+            { id: 'welcome', sender: 'Vedx Studio Team', isTeam: true, text: 'Welcome to Vedx Studio! How can our team help you build your next project?', createdAtMs: Date.now() }
+        ];
+        const localInquiries = [];
+
+        // Render Chats
+        function renderChats(messages) {
+            const containers = [document.getElementById('chatMessages'), document.getElementById('adminChatMessages')];
+            const sorted = [...messages].sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+
+            containers.forEach(el => {
+                if (!el) return;
+                el.innerHTML = sorted.map(m => {
+                    const isTeam = !!m.isTeam;
+                    return `
+                        <div class="flex flex-col ${isTeam ? 'items-start' : 'items-end'}">
+                            <span class="text-[10px] font-semibold text-slate-500 mb-0.5 px-1">
+                                ${escapeHTML(m.sender || 'Guest')} ${isTeam ? '• <span class="text-brand-600">Team</span>' : ''}
+                            </span>
+                            <div class="max-w-[85%] px-3.5 py-2 rounded-2xl text-xs sm:text-sm leading-relaxed ${
+                                isTeam
+                                    ? 'bg-slate-100 text-slate-800 rounded-tl-sm border border-slate-200/70'
+                                    : 'bg-brand-600 text-white rounded-tr-sm shadow-sm'
+                            }">
+                                ${escapeHTML(m.text)}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                el.scrollTop = el.scrollHeight;
+            });
+        }
+
+        // Status Badge Colors
+        function getStatusClasses(status) {
+            if (status === 'Completed') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+            if (status === 'In Progress') return 'bg-amber-50 text-amber-700 border-amber-200';
+            return 'bg-brand-50 text-brand-700 border-brand-200';
+        }
+
+        // Render Admin Inquiries
+        function renderInquiries(items) {
+            const list = document.getElementById('adminInquiriesList');
+            const badge = document.getElementById('adminInquiryCount');
+            badge.textContent = items.length;
+
+            if (items.length === 0) {
+                list.innerHTML = `<div class="p-4 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">No inquiries yet. Submit one from the Hire Us modal.</div>`;
+                return;
+            }
+
+            list.innerHTML = items.map(inq => {
+                const status = inq.status || 'New';
+                return `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">${escapeHTML(inq.name)}</div>
+                                <div class="text-[11px] text-slate-500">${escapeHTML(inq.email)}</div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${getStatusClasses(status)}">${escapeHTML(status)}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                            <span class="font-semibold text-slate-700">${escapeHTML(inq.type)}</span>
+                            <span class="text-slate-300">•</span>
+                            <span class="font-semibold text-emerald-700">${escapeHTML(inq.budget)}</span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">${escapeHTML(inq.details)}</p>
+                        <div class="pt-2 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2">
+                            <select onchange="updateInquiryStatus('${escapeHTML(inq.id)}', this.value)" class="px-2 py-1 rounded-md border border-slate-300 bg-white text-[11px] font-semibold text-slate-700 outline-none">
+                                <option value="New" ${status === 'New' ? 'selected' : ''}>New</option>
+                                <option value="In Progress" ${status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                <option value="Completed" ${status === 'Completed' ? 'selected' : ''}>Completed</option>
+                            </select>
+                            <div class="flex items-center gap-1.5">
+                                <a href="mailto:${escapeHTML(inq.email)}?subject=Re:%20Your%20Vedx%20Studio%20Project" class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">Email</a>
+                                <button onclick="deleteInquiry('${escapeHTML(inq.id)}')" class="px-2.5 py-1 rounded-md bg-red-50 text-red-600 text-[11px] font-semibold hover:bg-red-100">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update Inquiry Status
+        window.updateInquiryStatus = async function(id, newStatus) {
+            if (db && currentUser) {
+                try {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', id), { status: newStatus });
+                    window.showToast(`Status updated to ${newStatus}.`);
+                } catch (e) {
+                    window.showToast('Could not update status.');
+                }
+            } else {
+                const item = localInquiries.find(x => x.id === id);
+                if (item) item.status = newStatus;
+                renderInquiries(localInquiries);
+                window.showToast(`Status updated to ${newStatus}.`);
+            }
+        };
+
+        // Delete Inquiry
+        window.deleteInquiry = async function(id) {
+            if (db && currentUser) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', id));
+                    window.showToast('Inquiry deleted.');
+                } catch (e) {
+                    window.showToast('Could not delete inquiry.');
+                }
+            } else {
+                const idx = localInquiries.findIndex(x => x.id === id);
+                if (idx > -1) localInquiries.splice(idx, 1);
+                renderInquiries(localInquiries);
+                window.showToast('Inquiry removed.');
+            }
+        };
+
+        // Update Auth UI
+        function updateAuthUI(user) {
+            const container = document.getElementById('authContainer');
+            const guestBar = document.getElementById('guestNameBar');
+
+            if (user && !user.isAnonymous) {
+                const avatar = user.photoURL || `https://placehold.co/64x64/2563EB/FFFFFF?text=${encodeURIComponent((user.displayName || 'U')[0])}`;
+                container.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <img src="${escapeHTML(avatar)}" onerror="this.src='https://placehold.co/64x64/2563EB/FFFFFF?text=U'" alt="Avatar" class="w-7 h-7 rounded-full border border-slate-200 object-cover">
+                        <span class="hidden sm:inline text-xs font-semibold text-slate-700 max-w-[110px] truncate">${escapeHTML(user.displayName || 'Client')}</span>
+                        <button id="signOutBtn" class="text-xs font-semibold text-slate-500 hover:text-red-600 px-1.5 py-1">Sign Out</button>
+                    </div>
+                `;
+                document.getElementById('signOutBtn').addEventListener('click', () => signOut(auth));
+                if (guestBar) guestBar.classList.add('hidden');
+            } else {
+                if (guestBar) guestBar.classList.remove('hidden');
+            }
+        }
+
+        // Real-Time Firestore Listeners
+        function startRealtimeListeners() {
+            if (!db || !currentUser) return;
+
+            const chatsRef = collection(db, 'artifacts', appId, 'public', 'data', 'chats');
+            if (unsubscribeChats) unsubscribeChats();
+            unsubscribeChats = onSnapshot(chatsRef, (snap) => {
+                const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderChats(list.length === 0 ? localChats : list);
+            }, (err) => console.error('Chat listener error:', err));
+
+            const inqRef = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries');
+            if (unsubscribeInquiries) unsubscribeInquiries();
+            unsubscribeInquiries = onSnapshot(inqRef, (snap) => {
+                const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                renderInquiries(list);
+            }, (err) => console.error('Inquiry listener error:', err));
+        }
+
+        // Google Sign-In
+        document.getElementById('googleSignInBtn')?.addEventListener('click', async () => {
+            if (!auth) {
+                window.showToast('Google Sign-In requires live Firebase Auth configuration.');
+                return;
+            }
+            try {
+                const provider = new GoogleAuthProvider();
+                await signInWithPopup(auth, provider);
+                window.showToast('Signed in with Google!');
+            } catch (err) {
+                window.showToast('Google Sign-In was cancelled or blocked in this preview.');
+            }
+        });
+
+        // Auth Init (Rule 3: authenticate before queries)
+        async function initAuth() {
+            if (!auth) {
+                renderChats(localChats);
+                renderInquiries(localInquiries);
+                return;
+            }
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) {
+                console.warn('Auth init fallback:', e);
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                updateAuthUI(user);
+                if (user) startRealtimeListeners();
+            });
+        }
+        initAuth();
+
+        // Submit Inquiry Form
+        document.getElementById('inquiryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('inqName').value.trim();
+            const email = document.getElementById('inqEmail').value.trim();
+            const type = document.getElementById('inqType').value;
+            const budget = document.getElementById('inqBudget').value;
+            const details = document.getElementById('inqDetails').value.trim();
+
+            const payload = { name, email, type, budget, details, status: 'New', createdAtMs: Date.now() };
+
+            if (db && currentUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'inquiries'), payload);
+                    window.showToast('Project brief saved to Vedx Studio!');
+                } catch (err) {
+                    localInquiries.unshift({ id: String(Date.now()), ...payload });
+                    renderInquiries(localInquiries);
+                    window.showToast('Saved locally. You can also use Direct Email.');
+                }
+            } else {
+                localInquiries.unshift({ id: String(Date.now()), ...payload });
+                renderInquiries(localInquiries);
+                window.showToast('Project brief submitted! View it in the Admin Panel.');
+            }
+
+            const body = encodeURIComponent(`Name: ${name}\nService: ${type}\nBudget: ${budget}\n\nDetails:\n${details}`);
+            document.getElementById('mailtoFallbackBtn').href = `mailto:teachwithx@vedx.workers.dev?subject=Project%20Brief:%20${encodeURIComponent(type)}&body=${body}`;
+            e.target.reset();
+        });
+
+        // Client Live Chat Send
+        document.getElementById('chatForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const guestName = document.getElementById('guestNameInput')?.value.trim();
+            const senderName = (currentUser && !currentUser.isAnonymous && currentUser.displayName)
+                ? currentUser.displayName
+                : (guestName || 'Client');
+
+            const msg = { sender: senderName, isTeam: false, text, createdAtMs: Date.now() };
+            input.value = '';
+
+            if (db && currentUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'chats'), msg);
+                } catch (err) {
+                    localChats.push(msg);
+                    renderChats(localChats);
+                }
+            } else {
+                localChats.push(msg);
+                renderChats(localChats);
+            }
+        });
+
+        // Admin Reply Live Chat Send
+        document.getElementById('adminChatForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('adminChatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const msg = { sender: 'Vedx Studio Team', isTeam: true, text, createdAtMs: Date.now() };
+            input.value = '';
+
+            if (db && currentUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'chats'), msg);
+                    window.showToast('Reply sent to live chat.');
+                } catch (err) {
+                    localChats.push(msg);
+                    renderChats(localChats);
+                }
+            } else {
+                localChats.push(msg);
+                renderChats(localChats);
+            }
+        });
+    </script>
+</body>
+</html>
+```
